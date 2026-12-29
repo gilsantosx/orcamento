@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Meu Orçamento</title>
+<title>Controle de Caixa</title>
 <meta name="claude:search" content="Controle financeiro e fluxo de caixa em português. Permite lançar receitas e despesas, provisionar, simular empréstimos e ver resultados diários, mensais e anuais com gráficos.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAXkklEQVR4nNV6aYxdR3beOVV1b93lLb2Q3WR3kxTJ5k6Kq0SNZqxElhTZGSeTxUhmjJmxETj5GSCIA8TJnyCAgSCJkcBAYANBgPwJkCAIknjJMhh5ZjyjhRTFnWyyF7LZ+/K2++59d62qkx+3F1EixSEt/cgBCL5+y63zVZ3vrIVEBP8/i/jqHk1kyBhEBoiI+BWt8hUCyJJAFTlDBoiADAAAEZEx5IwxZAyQ4YYwLL/w/PJVAVAq01oxxgCIiDgDzpgx2hilDSkiAiAiQABiyBCRMWAGyHZ8y5JfKYCSM08zCSo/UnnCGDJAQ8Q5hlHaDiLfk0Jwx7YYZ4yh4BwAGYJSWimlAQiQc+u5tHkiAHqmfk//EwBA65xMgYCEAAQMWTfqPZhb6fXSgX5/ea197uSh8QMjH31yV0rHaD0yPLBzsJblhXSrjLFPPerZzPk0gK3ffMHPvkD77U91kRIBIgAQIiit70/P790zEnR7Dx8tcsZd15mZXbl1dxYZF4zVK+7wUB8it23nSQs9ca3N733pbpSIkqgJYLQBILIskaZFEMVkTKF0X62qtFldX98xONhuh3meZ3l+5uWDRmtuea5bfd7lXpD7XyBaFUWRcyZ++OOrtydmbSmbne784vq9qYXV9faHV+4E3ejU8UONZse2uO87hw6OMQTSYInn4O6WPC8Hnv0FpTKjjdb63MvjrmMbVayuNrOsqNUr96cedbrdl/YMrTfalz65o41hnJ8/dejMiQMZGCZexCV+xoSeSZ1nYoNu0FB5EiepMSgEE4JHvZQxnuc54yzLcmUMRza/uGbZ9lqj9YtfP+s5NgpZrQ38+QE8rzwBT2N9gVQRxWk3iguljEbfd41SmrTglpR2kiSuIx3XZUhkoFJxiqLwqwOeX3sBDb60QEaboopUFYXr8KrfRwSWZTXbEQlEbltc5IUSAomgG3bzLANg0t5hDDyv+/9yABhDRAYRGdtICgAgzxIy2iiWEklHTj1Y+MkHN8fGdqVpwRAO7B2+eOH4tZvTwMDifKDfN6SUNozzZy5HRJ/PqX4eAE8NXptBB/K8mFtYWF1rDPbXbFaQIQRDQKrAqNcTtgi6URTG3V6yY6DSDoIPrtxJs0JKOb5/+I2LxzKtATeM+XMqbi9XBpbPGO3nOfBsmm7J3PzC9MzM5OTM8upqrV5rtzpZ2vvNX/8bApDQMMYQwJKWVrS62jZggl5mC54mabubALHltda5MwfH9w0B2HteOrqtwYYA4vYePU235yYxEQBQmue/9wf/8cP3/wwJhMVty3Jd17Zs2xZ99YrvOrVqpVLxPc/xHMd1rVrVdz3PkVaeFQToug6BCcLIdaQAzBSRqA3UaxXfl57HP6X0ZkR/qrxIMoeIP/rp5anJyTe+/g1EIKI0zeO4p4o8SZL5hWWjjSGjlTZECMA49zzH9zxLiHqtMjgwIKXwXLuvXncc2V+v3Z9+8J/+6x+fuPBqlCRuntf7qrbjDI7sefnUqbNHDnwxhuc7gZJGhdK/+fd/e+r2J7uGhhzX5UJ4nj/Q3+d7rpSu49iWZRGiUtporVSRZVkvjntRHMexUlmWFVmWERlLCCkt15HGmG4vbRbGl44x0NEsNDxnQhn49//4771x9oQx5nFb2pbnO4FyM9ZbrftTkzZjrU7QejgDwHYMDqZJqsFw5JYtOBO2tOu12uDAgO/7fqXSV+vbNbzbdWzGeaE1GKNUESdJ3OvlWR5G4cp620a5LFxluxoyZFRhrBFGf/SzK2+cPfEFe/wZAE+MxFs/x5JGnSDM06xWcRnnnPODh4+MHRi3/erqo9miyJI0DTrdXp7PT04/evjAsiwGUKvVKr7vedL3/Fq13tdXr9ZrvlfxPW/36E5aXn7tay/94Pq9IO7JOELGiTHFuQDqdjuw7ZqeQOLPpNOft7UnvBl0ozTLlAOmKMhQqx0cGN4lfb996ybjLNc0Nj7eS/PUXTtz9NTygxmvWlmZne2GiWp30+ghR0Sjqr7rSckFt4Xo3zG098jLy2vrTqVCZNAAlZ5YK9LmC9V7DMATN/6xN0vCtINukWVac0NQFCoMo7X5+f2nT4dxj7RWyliVmr9/fKRvR7C+fvatdxjjbrVe3THo9w+YQuk8ufQ//4dlsTjuGa21KgqNMd0TTtXkBQDTTCMCAZAqyJinqPcEAJ+RpzK/3ekYo4wxSlOapplpr7ZayZ27ayurlmVpQ3fv/mD/meaRV17tdTpk9KOpKWN0e3UNUABRr9N2qlWWJ2QMAiIXWqsiz0kS6YIhIyr7AJqUBq0/vX0vFok/K81WQFrleZEXemhouFqrBTPT6/cmaq6fK9VqNyzOZ69fTbrd3QcOzE/eHxwba6+sjo2Pa23yLJOWmMlSAWRMWdQDAhoEMprAGMaAEJCRITAKyhMgAPx8kH4hAMaYdicQwhK2W+g4TuK4FyGiEAKMlhz3Dg+WdVJexI2bnxAXc3MPNGG8tNiLo+rgjkKpPI59zyEwCJvtFmCoDaEBQkACNGCAiAie4eWfCWCbOuUJMsaqrvz2t//28PBQo9FstpqdTieJk7AbBN12FEdZEqi80IUiNEiEyKQjpXRYr9ghbYwCh+HBvXvWlhc36m8kYBwI0GhAAFQAjBgaY0AVuM2BFwTwae0Bkf2X//aHc/MLv/jGNxxHHh3fz5AbMoVSvSTr9XpBN+x2o3an3em0m61mq9EM2p0wDLqNVp5nRmtE5AzJ6FwpzhmCQWScc4MEoNEgIgJqMMg0oNabAJ6aof1cJlQGwkKpf/Vvf//HP/nwzNnTl67eVKqQtt1Xr0rb9lzP953+amVk56Bt24xzpXWeF0mad6Oo0w2CTtDudDrtdqvRaneacRwncRxHYRz3DBlAjgBgDBIgZ0hY7hkAAZhP7+OLACi1b3WC3/5n/yIMo3fffTtOkl4v8myeJtHdxYUdw7vyLNVKVSpVLoQQzBaW73mu51Y9p7/mjQwNSlswLjRhnudJEkdJGgRhq9UJo3B6emp6+mFOm37bUMlWZgCInpkYP6OoN2QYY41m+5/8838thPXWm28kSSpdefvmtTjqrq+t+X39gzsHdB5X/cr1a1eOnTqNiKD1wuIit2zOOQfi3BK27Ule8x2vUvErVU86fWO7Dx3YW/G8Dy7VXd9///J1ryKJtp0mIHEg9qwG0RMBbNs9Q+xGvd/53T8YGuw/c/pE1IulbUVRd3x8fH5hYdfo3nPnz926cePOrZtJ0qv1DTi2fW/i9sH9+27fuLpz9+jp06e74K/1n/R50U2De92et7ro5pMcOGfMq1Qa641OGC41A2ELAL3ZxS4rG0IAtqnLplY/dxwgAiIwhn7/P/xn22Kvv3Y+iqJqxf/pz35qC5HneZzEb73zzvrywrGjh6Ut+wb6h4Z3NZstrfWlSx9Lxzt18lRViqudeojq+Khv+oamuk01cfWbp/uyHGwp5hcWJiYfdHNNKnMtboxCxhEQgQAZe0zZ5+cAETGG//1//Wh9be2dN7+WF9r3K0Wep3F8a2qq10t+5a9+a2piYmb6fr1WvXL1xq997/urSwu7h4ePHB5Hduzk8RPdXrxGdWtlXc19ePl6bLhMG/PvnhvzqnUf8OHso6WVhhI2TzqcGQBgiEAGgCFDAMOAMzAMXsgLGSLG8O7Uwx++9/47b77GuG2DWVxaCDrtl18+NTQ0dPbsBc5xYuKu6/jdMP7ed78/MND/3v/931La09Mzb73zy1LweWvfvL3n4i+JZq9YWgvs6Z+9/uZriWGcs4XFhXbQa8dpGjQFBwBEAgAgJEQCRAbAgAQQf9Zk5AkAyq59Xqg//JM/PTw+1t/X14tT3/Nu3rjRCdpRFIVh79ChwzPTU/v371tZWX774ju+483Nz168eDHPir/45tvjB/frorj74fWl3o3lWsXqG564defd0bzWv8/O9PL6SqcT99Ks21pxbXtjVIDAABiyEgNDxhkIxjh7EQDEGP7kg09area7b309TlLGsNlqjoyOtrsdx/W+853vNZuNjy5funb96vLy6pGjJ659cnXfvr3ra2vExDf/yjfX2+EdNXj6XH1PYz2JoqIzefoI/sIrZ3NthGUajU6c5tOTE74jzWY9WM6hAIEhIiArXzB83hMgImAM4yR978fvv7Rnl1YaiNbW16enJ0dGdu8e3nXhwqtAKs+S1y6+prX5zndODw/vvHzpo+s3rq+vr/+tb/8aFcWtBtw3Yt+OkZHRA/PNuHflB996+0Krl1U9cfXaDdfxr11/T1rCbKY5iACIsDFsYhsjJ0SO+LRK8mkAsGxUvX/5RhxHo6MngzCsVqph2L19+/bdO3empx+OjY6uriwP797VWF8b3jXa11f76MMPTp9++cyZMy+9dKBarRlFRXNu/trPHqEj+wfnFhf+2rFqZtB3neXVFQP8+s2rcRRVfE+bxxI1VrZRYBPDRrfs+QAAY8wQ/Z8f/mSgr64Ko5RZXl1N0/TAwfGgE/zGb/yF8UOHP/zowytXrz56NP/d737v8uUPjNGdoHnlyvV/+Fv/SBfF1epD8Xb+S68Nh62kmG3/6rHx48deynLFOVtf7yRpdvfu7UrF19ogIAEgAwTGCJEhA2Cb51Bqz56LA2XWcH96dnp29u1vXGx1ugzhzu2btVpVFfmePXvGxw9euXJl/NBhIvjWX/+bhw8d+tGfvvfxx1farfbZC+clFw3WmXKWdAHSteRR5/b8jVcHxw2AlNbD2TmlzbWrVzlnRKXjKQuU8h8iAttUf+u/5zOhsmL8sw8uG5UXRvU6bUuwxcWFRsO6dfPmgUNHbUcuLS1KaS8uLR06NP7x5UtEdOHVV/btfWlkbCSOencGFgD4TqxpMgvLa/mDuDJWTZJM2naz3Wk025NTU5WKr41hCLTdM2TACJFByeKtwTL7/ATmswHhsc9LuJ9cvWYxXF1rNFutIIx2joytNzsje/ZfeO31h7NzDx88uH7t6vzcwtzC4syDmXq9dv2TKx9dupQnRUN3b5lHaS/L03SlaE7dmbjYd1xKW2uzsrKWpvnE/fsIQIYQPlOoGAA0pT81hogADCEAIUdORHrjTfiiVKKsV/K8mH0ww4Q1NzfHGLMty/P8k2fOcS6arVa9f3DXmAqCzpHjxwnZwsLynVt3wig6fvZC0Orerc63rTAxRSMLbNtKJtrjRw80w4607bmFhcWVtblHjxwpjdHIGBBsTYoNAzTEEDQZZKzEw1CrIi+1sp4+vHkMABGlaZqmmePzJEmUUgCA0GSccc6FEJawHMfdPTrW6XTiXnz01Jmg06731au12nJzPVpsrNycgD7pDdSCtLs/qXNLNtsd15FrjdajufmkF7uua2hjO8u8n8CQQQDaKGYMAoA2kGrd7YY3b9/53X/z78ZGd73zzlsD/X2fr+u3AZT2I6W0bEtK6fsVrZU2xmittVJFkWeZIQJqA4CwhCUE58L1vE6nEwSBZdsOl2+m54PlIFCRV/CTe4+uBesMsdlszs0vthoNIfhG5CoLvDIIA5U5BBFpoNxQUqhenCZhl7SKo9GPrl2f/JNmyuSv/+qvGGP445OEbQBB0P3gw49v3JkI2u2ZqanBwZ2O73me57iObUvbZuW62mittNY6TlOjdSfoICJjXAjBOJPSdqQ74lb3VvZkST43N+96btTtzs7OFkXOODfGICAgbGlPRGSMJky0irM8iZM86RGRrNQHhnZ1matSkMiZUU82ofJQer34d/7l7y2trNfr1Z1Du2amZ9qNpiYjBHcd16tUyxan63nSdWxbSikZQyIwRqvynFSR5yaOY4B26f4EF4IL6ThpkkZh17bsckJRkrEkqyZTKJMWqpemaRwXeYrcrgzs7B8a7qvVfMF4kYqksEwmBPsiEqdZNvXgYZKptDC2V/3aG28rlXeDTrfTicJu0A7WV1fKHEnajuv5XsXz/Irr+Y7jOo4jbItJyQA3LE4rbUye56lOkjgOgzDNUiklkSn325BRWqdFkWZ5kiRZlhkiy6n0j44ODA7UfVeSxiLCHJBzEoLKZLskKgB+ypluABBCWJZYXFxqNRuIzLYsS8q+/sGhod2MMaVUlqdxGIZhN+oGvSgMgrbRGgBty5Ku6/qeX6l6XtV1XceRtpRSckAgrRGwGwRIYIiM1kbrXKkky5I0SZJUqQKYcOoD9cGher1eEczSGfU6GpExgQyBiG3YGgIAGU0GAAAZfwwAY0wIIbhgQhCR0iqP8tB0EQgQubCkbVeqtYGdQ5wL0jorsrjXC4NON+iEUbe3vraytMwAuCUc13U933Vd16s4nlupVMqBdpEXcRqnaZKkWZ4lRhvhuPXhPZXBnTXHkaCx6JlUFZwjMiAiUmiQGGOMp0mWJKkhSPLcJktwJjYrtm0AnHNDBoEICBG44JwAgQwYo1Wvl4dhtwz+nAvLsqWUu8b27H3pACBoZXq9MOwGYTeIwqDdbK6pAoiQMyklACS9yPareV4YlTNhOZU+t29Hra/PszhTOaWBIiozCGMMgCmTC8aYQOxG4f4De48cHm+2OsaQ1iQtizNRpnmbABCJiDGOiLA9syEDVLY2GGOcs7LXR0YnSRTHkSFCQM65bUnpODuGhkfH9gAyrVSWZ72w2+m0emGYpall2aS071eFV3Hr/a7r2WRAp9RTGgCQARBpU06MyvUQoFB51IsqvveXf/kveZ7baLU9xyUyCOA4Nn76BCxL1GoVZUzF9nSeK0NlgwYIkDZcNW34vLLk5oDICQDIEKVZ0kt6ZbeZcS5tWzrSr1T7B3YwztM0CcOoF4dxmvv1fkGGkpDIGMQypyDSBMbQRjGptUmzVOt8YHDg9dcufv311/eMjqZZiowXqrAE3+BB6ZVKnQBocXnlH/zWP/344yuDO3datssEZ8gRUButjSZjiAyUHY/SEWy8AqANvw4IQOUDyZDRhhChyIsiT6u1qrDsqNuVloUAgIyAyJhyaGXIlHFZ5UWWxshgz96958+dO3369L6xUUdanHPX9VwpHUdK27KlVfW9MvIKAChj4uBA/9/9O9/3JJ+cnl5deqA0MSYsW0rXtaUrLJsxq7SfctM2vHJ5JFt9NSBAYgwZCE7AGAKBVgUZMMqUcQsQyWja8KnEGCPCLE+ypOc68tixIxdeeeXEyZPDg/22JTjnUkrXcR1pS9u2pWVZwrL4VkKxPaXUuuBcAOBao/lobm52du7evcl79ybm5hcarVbSSzShlFI6ju14wrIZMgIyZMgYYwBho77aSPFxI+jkeZ6mie9VuRC9sG1ZNgIYYwwAIhhDWZaoPKv31U4cO37uwitHDo/X6zWLcUtwKR3HcaQtbNuStmVblhCMc8Y4Cm6Vz39szGqMASDGtpONNCuardbC4uL9yZmJexPTU5Pz8wvNRivJMmTclp7jurbtcGEhMgJtNoiCiBtZV5EXaZr6foVzEUaBxXnJJ6WLNOkxoOFdwydPvnz23NkD+/ZVKr4lhG3ZrnRsx5KWZVnCEsKyhBBcCOSMl03yrVLzCXPirXsnpXUxhltlQxgn6+vNR7OPpqan7967NzU1tbSw1AmCXCnObek40tnCgyWUPM/zNPV8HzmPolAwVuRZnESC4769e89feOXlU6d2DQ97rutI25FSSulIW0rLsoQoMyzOOC99LEPkm4cMTwXwGJhtQBvNs62enyEKwnB1tfHo0aPJqenJyamZ6ZmlpcVuGBaF5sKSjut6VcaYNsp2PDLUaq2pPPM9eeDg+PkLF04cPbpjcIfnOo6UbmkstmVZ3NowFc45YxuV5cYmblnmzwvgCZDIbF5apc3LGAwAlNadIFxZXZ2dnZ24f3/q/vTDhw8fPnzQDUNjNAAzRH7FP3/+lW/8wjfGD44PDvRX3FIc27ZsIYTFOGeCM2SCb5fF5Y4/tbT/c93Y2rp/W75gbNs0c6WDIJhfXHj4YHZuYT7shtVK9cDBgyMjI9VKxZGObQvbFpawBGeMMWTIGUMGW60J2N7vL7pA82VeuyQCgI2KpaTa02F/Tg+AZ1xLeYp8+fdGt4Q+RSDcMoUv+xr7/wO5OvKG7BEe5wAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#eef2f1;--card:#fff;--tx:#14282b;--mut:#5b7175;--ln:#d3dedc;--ac:#0d5c63;--in:#18794e;--out:#b4372f}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1a1c;--card:#172527;--tx:#e3eeec;--mut:#93aaad;--ln:#2a3d40;--ac:#4fb3bb;--in:#5cc991;--out:#f08a80}}
@@ -30,12 +33,27 @@ tr.ent td.pos,tr.sai td.pos{color:#1d63d8}tr.ent td.out,tr.sai td.out{color:var(
 svg{width:100%;height:auto;font-size:11px;fill:var(--mut)}
 [hidden]{display:none!important}
 </style></head><body><main>
-<h1>Meu Orçamento</h1>
-<div id="st" class="m">Carregando seus dados…</div>
+<h1>Controle de Caixa</h1>
+<div id="st" class="m">Conectando…</div>
+<section id="login" hidden><h2>Entrar</h2><div class="g"><label>Usuário ou e-mail<input id="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Senha<input id="senha" type="password" autocomplete="current-password"></label><button class="p" id="entrar">Entrar</button><button id="esqueci">Esqueci a senha</button></div></section>
+<section id="conta" hidden><span id="eu" class="m"></span> <label id="boxquem" hidden>Orçamento exibido<select id="quem"></select></label> <button id="sair">Sair</button></section>
 <nav id="nav"></nav><div id="view"></div>
 <dialog id="dlg" style="max-width:92vw;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:8px"></dialog>
 </main>
-<script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,sendPasswordResetEmail,signOut}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+import{getFirestore,collection,doc,getDoc,getDocs,setDoc,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+const firebaseConfig={
+  apiKey:"AIzaSyAwAvHlEPKurpsxe06-aUXhc0ir5gywICs",
+  authDomain:"orcamento-vania.firebaseapp.com",
+  projectId:"orcamento-vania",
+  storageBucket:"orcamento-vania.firebasestorage.app",
+  messagingSenderId:"476506386790",
+  appId:"1:476506386790:web:3dc7f16223e9c2ae9ad8a7"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let raiz=null,parar=null;
 const $=i=>document.getElementById(i),R=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=s=>{s=String(s).trim();if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Number(s)};
@@ -55,13 +73,11 @@ let bm='';
 const categorias=()=>[...new Set([...BASE,...cats,...todos().map(x=>x.cat)])];
 function gravar(id,val){
  if(id==='config'){ini=val.ini;cats=val.cats}else if(val)docs[id]=val;else delete docs[id];
- if(demo)return;
+ if(demo||!raiz)return;
+ const ref=doc(db,'usuarios',raiz,'caixa',id);
  status('Salvando… não feche a página.');
- fila=fila.then(async()=>{
-  if(col){const r=col.doc(id);val?await r.set(val):await r.delete()}
-  else localStorage.setItem('caixa',JSON.stringify({docs,ini,cats}));
-  status((col?'✓ Salvo online às ':'⚠ Salvo só neste navegador às ')+new Date().toLocaleTimeString('pt-BR'));
- }).catch(()=>status('⚠ NÃO SALVO. Verifique a internet e sua permissão de acesso, recarregue e lance novamente.'));
+ const p=val?setDoc(ref,JSON.parse(JSON.stringify(val))):deleteDoc(ref);
+ fila=Promise.all([fila,p]).then(()=>status('✓ Salvo na nuvem às '+new Date().toLocaleTimeString('pt-BR')),()=>{fila=Promise.resolve();status('⚠ NÃO SALVO. Verifique a internet e as regras do Firestore.')});
 }
 function mudaItem(g,n,novo){const l=docs[g].itens.slice();novo?l[n]=novo:l.splice(n,1);gravar(g,l.length?{itens:l}:null)}
 
@@ -73,7 +89,7 @@ const linha=(i,saldo)=>`<tr class="${i.t>0?'ent':'sai'}${i.p?' prov':''}"><td>${
 const tab=(h,c)=>`<div class="w"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${c}</table></div>`;
 
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-let varios=false;
+let varios=0,mesDia=hoje.slice(0,7);
 function escolha(m,id,rot,v){
  if(m=='Dia')return campo(rot,id,'date',v);
  const anos=[...todos().map(i=>+i.d.slice(0,4)),+hoje.slice(0,4),+v.slice(0,4)],a0=Math.min(...anos)-3,a1=Math.max(...anos)+5;
@@ -81,8 +97,8 @@ function escolha(m,id,rot,v){
  if(m=='Ano')return sel(rot,id,la,v);
  return sel(rot+' (mês)',id+'_m',MESES.map((n,k)=>[String(k+1).padStart(2,'0'),n]),v.slice(5))+sel(rot+' (ano)',id+'_y',la,v.slice(0,4));
 }
-let assets=null,baixador=null;
-const apagaArq=a=>{if(a&&!demo&&assets)assets.delete(a.id).catch(()=>{})};
+const apagaArq=a=>{if(a&&!demo&&raiz)deleteDoc(doc(db,'usuarios',raiz,'anexos',a.id)).catch(()=>{})};
+let urlArq='';
 const FORMAS=['Dinheiro','Pix','Transferência','Boleto','Cartão de débito','Cartão de crédito'],CC='Cartão de crédito';
 const telas={
 'Lançar'(){
@@ -100,7 +116,7 @@ const telas={
  <label class="cc"${i.f==CC?'':' hidden'}>Data da compra/venda no cartão<input id="compra" type="date" value="${E(i.c||'')}"></label>
  ${edit?'':`<label class="cc" hidden>Parcelas no cartão<input id="parc" type="number" value="1" min="1" max="48"></label><label class="cc" hidden>Taxa da operadora (%), só em recebimentos<input id="taxa" inputmode="decimal" value="0"></label><p class="cc m" hidden style="grid-column:1/-1">No cartão, a data de pagamento/recebimento é a do vencimento da fatura ou do crédito na sua conta. O valor é o total e será dividido pelas parcelas.</p>`}
  ${!edit||docs[edit.g].itens.length==1?campo('Repetir por quantos meses','rep','number',1,'min="1" max="120"'):docs[edit.g].itens.some(x=>x.desc.endsWith('– principal'))?'':sel('Aplicar a alteração','aplicar',[['um','Somente este'],['prox','Este e os próximos'],['todos','Todos da repetição']],'um')}
- <label>Anexo (PDF, imagem, CSV ou texto)<input id="arq" type="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.csv,.txt"></label>
+ <label>Anexo (até 700 KB)<input id="arq" type="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.csv,.txt,.doc,.docx,.xls,.xlsx"></label>
  ${i.arq?`<label>Anexo atual: ${E(i.arq.nome)}<span><input id="semarq" type="checkbox"> Remover</span></label>`:''}
  ${campo('Link de documento Word ou outro (https://)','link','url',i.link||'','placeholder="https://…"')}
  <button class="p" data-a="salvar">${edit?'Salvar alteração':'Lançar'}</button>${edit?'<button data-a="cancela">Cancelar</button>':''}
@@ -109,17 +125,18 @@ const telas={
  <section><h2>Todos os lançamentos (clique em Editar para alterar)</h2>${rec.length?tab(['Data','Descrição','Entrada','Saída','Anexo','Ações'],rec.map(x=>linha(x,null)).join('')):'<p class="m">Nenhum lançamento ainda. Use o formulário acima.</p>'}</section>`;
 },
 'Fluxo de caixa'(){
- const l=lista(),[de,ate]=per[modo],tipo={Dia:'date','Mês':'month',Ano:'number'}[modo],nome={Dia:'dia','Mês':'mês',Ano:'ano'}[modo];
+ const todoMes=modo=='Dia'&&varios==2,l=lista(),[de,ate]=todoMes?[mesDia+'-01',mesDia+'-'+new Date(Date.UTC(+mesDia.slice(0,4),+mesDia.slice(5),0)).getUTCDate()]:per[modo],tipo={Dia:'date','Mês':'month',Ano:'number'}[modo],nome={Dia:'dia','Mês':'mês',Ano:'ano'}[modo];
  const m=l.filter(i=>{const k=i.d.slice(0,de.length);return k>=de&&k<=ate});
  const ini0=antes(modo=='Dia'?de:modo=='Mês'?de+'-01':de+'-01-01');
  const filtro=`<section class="g"><div style="grid-column:1/-1;display:flex;gap:6px">${['Dia','Mês','Ano'].map(k=>`<button data-a="modo" data-g="${k}" class="${k==modo?'p':''}">${k}</button>`).join('')}</div>
- ${sel('Mostrar','varios',[[0,'Apenas um '+nome],[1,'Vários (de … até)']],+varios)}${escolha(modo,'de',varios?'De':'Escolha o '+nome,de)}${varios?escolha(modo,'ate','Até',ate):''}
+ ${sel('Mostrar','varios',[[0,'Apenas um '+nome],[1,'Vários (de … até)'],...(modo=='Dia'?[[2,'Todos os dias de um mês']]:[])],varios==2&&modo!='Dia'?0:varios)}${todoMes?escolha('Mês','mm','Escolha',mesDia):escolha(modo,'de',varios==1?'De':'Escolha o '+nome,de)+(varios==1?escolha(modo,'ate','Até',ate):'')}
  <button data-a="passo" data-g="-1">◀ Anterior</button><button data-a="passo" data-g="1">Próximo ▶</button><button data-a="passo" data-g="0">Atual</button>
  ${sel('Provisões','prov',[[1,'Incluir'],[0,'Só realizado']],+prov)}${modo=='Dia'?'':sel('Lançamentos','det',[[1,'Mostrar'],[0,'Só o resumo']],+det)}</section>`;
  let resumoPer='';
- if(modo!='Dia'){
+ if(modo!='Dia'||todoMes){
   const ps=[];
-  if(modo=='Mês')for(let k=0,x=de;x<=ate&&k<240;x=addM(de+'-01',++k).slice(0,7))ps.push(x);
+  if(todoMes)for(let k=1;k<=+ate.slice(8);k++)ps.push(mesDia+'-'+String(k).padStart(2,'0'));
+  else if(modo=='Mês')for(let k=0,x=de;x<=ate&&k<240;x=addM(de+'-01',++k).slice(0,7))ps.push(x);
   else for(let y=+de;y<=+ate&&ps.length<50;y++)ps.push(String(y));
   let sd=ini0;
   const h=ps.map(x=>{const t=soma(m.filter(i=>i.d.startsWith(x))),a=sd;sd+=t.e-t.s;return `<tr><td>${br(x)}</td><td>${R(a)}</td><td class="in">${R(t.e)}</td><td class="out">${R(t.s)}</td><td class="${t.e<t.s?'out':'pos'}">${R(t.e-t.s)}</td><td class="${sd<0?'out':'pos'}"><b>${R(sd)}</b></td></tr>`}).join('');
@@ -232,18 +249,21 @@ document.addEventListener('click',async ev=>{
  if(b.dataset.aba){aba=b.dataset.aba;edit=null;return render()}
  const{a,g,n}=b.dataset;
  if(a=='fechar')return $('dlg').close();
- if(a=='baixar'){
-  const x=docs[g].itens[n].arq;
-  try{await baixador.save({filename:x.nome,data:await(await fetch('/_blob/'+x.id)).blob()})}catch(e){$('erroarq').textContent='Não foi possível baixar. Use “Abrir em nova aba”.'}
-  return;
- }
  if(a=='ver'){
-  const x=docs[g].itens[n].arq,u='/_blob/'+encodeURIComponent(x.id);
-  $('dlg').innerHTML=`<h2>${E(x.nome)}</h2>${x.tipo.startsWith('image/')?`<img src="${u}" alt="${E(x.nome)}" style="max-width:100%;max-height:65vh">`:''}<p id="erroarq" class="out"></p><p><a href="${u}" target="_blank" rel="noopener" style="color:var(--ac)">Abrir em nova aba</a></p>${baixador?`<button data-a="baixar" data-g="${g}" data-n="${n}">Baixar arquivo</button> `:''}<button data-a="fechar">Fechar</button>`;
-  return $('dlg').showModal();
+  const x=docs[g].itens[n].arq;
+  try{
+   const d=(await getDoc(doc(db,'usuarios',raiz,'anexos',x.id))).data();
+   const bytes=Uint8Array.from(atob(d.dados.split(',')[1]),c=>c.charCodeAt(0));
+   const img=/^image\/(png|jpeg|gif|webp)$/.test(d.tipo),pdf=d.tipo=='application/pdf';
+   URL.revokeObjectURL(urlArq);urlArq=URL.createObjectURL(new Blob([bytes],{type:img||pdf?d.tipo:'application/octet-stream'}));
+   $('dlg').innerHTML=`<h2>${E(x.nome)}</h2>${img?`<img src="${urlArq}" alt="${E(x.nome)}" style="max-width:100%;max-height:65vh">`:''}<p>${pdf?`<a href="${urlArq}" target="_blank" rel="noopener" style="color:var(--ac)">Abrir em nova aba</a> · `:''}<a href="${urlArq}" download="${E(x.nome)}" style="color:var(--ac)">Baixar arquivo</a></p><button data-a="fechar">Fechar</button>`;
+   $('dlg').showModal();
+  }catch(e){alerta('Não foi possível abrir o anexo.')}
+  return;
  }
  if(a=='demo')return alternaDemo();
  if(a=='passo'){
+  if(modo=='Dia'&&varios==2){mesDia=+g?addM(mesDia+'-01',+g).slice(0,7):hoje.slice(0,7);return render()}
   if(!+g)per[modo]=atuais()[modo];
   else per[modo]=per[modo].map(x=>modo=='Dia'?new Date(Date.parse(x)+g*864e5).toISOString().slice(0,10):modo=='Mês'?addM(x+'-01',+g).slice(0,7):String(+x+ +g));
   return render();
@@ -264,10 +284,14 @@ document.addEventListener('click',async ev=>{
   const alvo=edit,antigo=alvo?docs[alvo.g].itens[alvo.n].arq:null,file=$('arq').files[0],tirar=$('semarq')?.checked,q=Math.min(120,Math.max(1,parseInt($('rep')?.value)||1)),aplicar=$('aplicar')?.value||'um';
   if(antigo&&!tirar)i.arq=antigo;
   if(file){
-   if(demo||!assets)return alerta(demo?'Na demonstração não é possível anexar arquivos.':'Anexos não estão disponíveis nesta visualização.');
+   if(demo||!raiz)return alerta('Na demonstração não é possível anexar arquivos.');
+   if(file.size>700000)return alerta('O arquivo precisa ter no máximo 700 KB. Para arquivos maiores, use o campo de link.');
    b.disabled=true;b.textContent='Enviando arquivo…';
-   try{const u=await assets.upload(file);i.arq={id:u.id,nome:file.name,tipo:u.contentType}}
-   catch(e){b.disabled=false;b.textContent='Tentar novamente';return alerta('O arquivo não foi enviado: '+e.message)}
+   try{
+    const dados=await new Promise((ok,erro)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=erro;f.readAsDataURL(file)});
+    const id=uid();await setDoc(doc(db,'usuarios',raiz,'anexos',id),{nome:file.name,tipo:file.type,dados});
+    i.arq={id,nome:file.name,tipo:file.type};
+   }catch(e){b.disabled=false;b.textContent='Tentar novamente';return alerta('O arquivo não foi enviado.')}
   }
   if(antigo&&antigo.id!==i.arq?.id)apagaArq(antigo);
   if(!categorias().includes(cat))gravar('config',{ini,cats:[...cats,cat]});
@@ -303,42 +327,57 @@ document.addEventListener('change',e=>{
  if(id=='cat'){$('boxnova').hidden=value!='__nova';if(value=='__nova')$('nova').focus();return}
  if(aba!='Fluxo de caixa'&&aba!='DRE e Balanço')return;
  if(id=='bm'){bm=value;return render()}
- if(id=='varios'){varios=value=='1';if(!varios)per[modo]=[per[modo][0],per[modo][0]]}
+ if(id=='mm_m')mesDia=mesDia.slice(0,4)+'-'+value;
+ else if(id=='mm_y')mesDia=value+mesDia.slice(4);
+ else if(id=='varios'){varios=+value;if(varios!=1)per[modo]=[per[modo][0],per[modo][0]]}
  else if(/^(de|ate)(_[my])?$/.test(id)){
   const[b,parte]=id.split('_'),v=per[modo].slice(),k=b=='de'?0:1;
   const novo=parte=='m'?v[k].slice(0,4)+'-'+value:parte=='y'?value+v[k].slice(4):value;
   if(!(novo>='1900'))return;
-  v[k]=novo;if(!varios)v[1]=v[0];else if(v[0]>v[1])v[1-k]=novo;per[modo]=v;
+  v[k]=novo;if(varios!=1)v[1]=v[0];else if(v[0]>v[1])v[1-k]=novo;per[modo]=v;
  }else if(id=='ano'&&value)ano=value;else if(id=='prov')prov=value=='1';else if(id=='det')det=value=='1';
  render();
 });
 render();
-(async()=>{
- try{
-  const db=window.claude?await claude.use('db'):null,user=db?await claude.use('user'):null;
-  if(db&&user){
-   claude.use('assets').then(x=>assets=x);claude.use('downloads').then(x=>baixador=x);
-   col=db.collection('caixa');
-   const antigo=db.collection('data/users/'+await user.id());let migrou=false;
-   col.onSnapshot(async s=>{
-    if(!migrou&&!s.docs.length&&!s.metadata?.fromCache){
-     migrou=true;
-     try{const a=await antigo.get();if(a.docs.length){
-      if(!a.docs.some(x=>x.id==='config'))await col.doc('config').set({ini:0,cats:[]});
-      for(const x of a.docs)await col.doc(x.id).set(JSON.parse(JSON.stringify(x.data())));
-     }}catch(e){alerta('Não foi possível copiar os lançamentos antigos para o caixa compartilhado.')}
-    }
-    const n={docs:{},ini:0,cats:[]};s.docs.forEach(x=>{const v=x.data();if(x.id==='config'){n.ini=v.ini;n.cats=[...(v.cats||[])]}else n.docs[x.id]={itens:[...v.itens]}});
-    if(demo){real=n;return}
-    ({docs,ini,cats}=n);
-    const primeira=!pronto;pronto=true;if(primeira)status('✓ Dados carregados do armazenamento online.');
-    if(primeira||!document.activeElement.matches('input,select'))render();
-   },()=>alerta('Não foi possível ler seus dados. Recarregue a página.'));
-   return;
+const texto=x=>typeof x=='string'?x:'';
+const limpa=l=>(Array.isArray(l)?l:[]).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.d)&&Number.isFinite(x.v)&&(x.t===1||x.t===-1)).map(x=>({...x,desc:texto(x.desc),cat:texto(x.cat),c:/^\d{4}-\d\d-\d\d$/.test(x.c)?x.c:''}));
+const login=()=>{let u=$('email').value.trim().toLowerCase();if(u=='ross')u='ross.consultoriafinanceira';return u&&!u.includes('@')?u+'@gmail.com':u};
+const DONA='QEbHpMckvFVKPZwiBnXdlNNTFiw2';
+function escolherCaixa(c){
+ document.querySelector('h1').textContent=c=='vania'?'Caixa da Vânia':'Meu Caixa';
+ abrir(c,c=='geral');
+}
+function abrir(dono,proprio){
+ parar?.();raiz=dono;docs={};ini=0;cats=[];demo=false;real=edit=sim=null;pronto=false;render();status('Carregando…');
+ let importar=proprio;
+ parar=onSnapshot(collection(db,'usuarios',dono,'caixa'),s=>{
+  const n={docs:{},ini:0,cats:[]};
+  s.forEach(x=>{const v=x.data();if(x.id==='config'){n.ini=Number(v.ini)||0;n.cats=(v.cats||[]).map(String)}else if(/^\w+$/.test(x.id))n.docs[x.id]={itens:limpa(v.itens)}});
+  const primeira=!pronto;pronto=true;
+  if(demo)real=n;else({docs,ini,cats}=n);
+  if(primeira)status('✓ Conectado ao Firestore.');
+  if(primeira||!document.activeElement.matches('input,select'))render();
+  if(importar&&!s.metadata.fromCache){
+   importar=false;let velho=null;try{velho=JSON.parse(localStorage.getItem('caixa'))}catch(e){}
+   if(s.empty&&velho&&confirm('Encontrei lançamentos salvos neste navegador. Enviar para a nuvem?')){
+    gravar('config',{ini:velho.ini||0,cats:velho.cats||[]});
+    Object.entries(velho.docs||{}).forEach(([id,v])=>gravar(id,v));render();
+   }
   }
-  try{const x=JSON.parse(localStorage.getItem('caixa'));if(x){docs=x.docs;ini=x.ini;cats=x.cats||[]}}catch(e){}
-  pronto=true;status('Dados salvos apenas neste navegador.');render();
- }catch(e){alerta('Não foi possível carregar os dados. Recarregue a página.')}
-})();
+ },()=>status('⚠ Sem acesso aos dados. Confira se o Firestore foi criado e se as regras foram publicadas.'));
+}
+onAuthStateChanged(auth,async u=>{
+ $('login').hidden=!!u;$('conta').hidden=!u;
+ if(!u){parar?.();parar=null;raiz=null;docs={};pronto=false;render();return status('Entre com seu usuário e senha.')}
+ $('eu').textContent=u.email;
+ const dona=u.uid===DONA;
+ $('quem').innerHTML='<option value="geral">Meu caixa (particular)</option><option value="vania">Caixa da Vânia (compartilhado)</option>';
+ $('boxquem').hidden=!dona;
+ escolherCaixa(dona?'geral':'vania');
+});
+$('quem').onchange=e=>escolherCaixa(e.target.value);
+$('entrar').onclick=()=>signInWithEmailAndPassword(auth,login(),$('senha').value).catch(e=>status('⚠ Não foi possível entrar ('+e.code+').'));
+$('senha').onkeydown=e=>{if(e.key=='Enter')$('entrar').click()};
+$('esqueci').onclick=()=>{const m=login();if(!m)return status('Digite o usuário primeiro.');sendPasswordResetEmail(auth,m).then(()=>status('Se o e-mail estiver cadastrado, você receberá o link.'),e=>status('⚠ '+e.code))};
+$('sair').onclick=()=>signOut(auth).then(()=>location.reload());
 </script></body></html>
-
