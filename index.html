@@ -32,6 +32,9 @@ tr.ent td{color:var(--in);background:color-mix(in srgb,var(--in) 11%,transparent
 tr.ent td.pos,tr.sai td.pos{color:#1d63d8}tr.ent td.out,tr.sai td.out{color:var(--out)}@media(prefers-color-scheme:dark){tr.ent td.pos,tr.sai td.pos{color:#7fb0ff}}
 svg{width:100%;height:auto;font-size:11px;fill:var(--mut)}
 [hidden]{display:none!important}
+button[data-k=comp]{color:#1d63d8;border-color:#1d63d8;text-decoration:underline;font-weight:700}
+@media(prefers-color-scheme:dark){button[data-k=comp]{color:#7fb0ff;border-color:#7fb0ff}}
+.atraso{display:inline-block;padding:2px 8px;border-radius:5px;background:#b4372f;color:#ffe600;font-weight:700;font-style:normal;font-size:.8rem}
 </style></head><body><main>
 <h1>Controle de Caixa</h1>
 <div id="st" class="m">Conectando…</div>
@@ -85,7 +88,7 @@ const campo=(r,id,type,v='',x='')=>`<label>${r}<input id="${id}" type="${type}" 
 const sel=(r,id,o,v)=>`<label>${r}<select id="${id}">${o.map(([k,t])=>`<option value="${k}"${k==v?' selected':''}>${t}</option>`).join('')}</select></label>`;
 const kpi=(t,v,c='')=>`<div class="k"><span>${t}</span><b class="${c}">${R(v)}</b></div>`;
 const resumo=(si,s)=>`<section class="g">${kpi('Saldo inicial',si)}${kpi('Entradas',s.e,'in')}${kpi('Saídas',s.s,'out')}${kpi('Saldo final',si+s.e-s.s,si+s.e-s.s<0?'out':'pos')}</section>`;
-const linha=(i,saldo)=>`<tr class="${i.t>0?'ent':'sai'}${i.p?' prov':''}"><td>${br(i.d)}</td><td class="l">${E(i.desc)}<br><small>${i.t>0?'Receita':'Despesa'}, ${E(i.cat)}${i.f?' · '+E(i.f):''}${i.pc?' · parcela '+E(i.pc):''}${i.c?' · compra em '+br(E(i.c)):''}${i.p?' · provisão':''}</small></td><td class="in">${i.t>0?R(i.v):''}</td><td class="out">${i.t<0?R(i.v):''}</td>${saldo===null?'':`<td class="${saldo<0?'out':'pos'}"><b>${R(saldo)}</b></td>`}<td>${/^https:\/\//i.test(i.link||'')?`<a href="${E(i.link)}" target="_blank" rel="noopener" style="color:var(--ac)">🔗 Documento</a> `:''}${i.arq?`<button class="s" data-a="ver" data-g="${i.g}" data-n="${i.n}">📎 Abrir</button>`:`<button class="s" data-a="ed" data-g="${i.g}" data-n="${i.n}">Anexar</button>`}</td><td>${i.p?`<button class="s" data-a="ok" data-g="${i.g}" data-n="${i.n}">Confirmar</button> `:''}<button class="s" data-a="ed" data-g="${i.g}" data-n="${i.n}">Editar</button> <button class="s" data-a="del" data-g="${i.g}" data-n="${i.n}">Excluir</button></td></tr>`;
+const linha=(i,saldo)=>`<tr class="${i.t>0?'ent':'sai'}${i.p?' prov':''}"><td>${br(i.d)}</td><td class="l">${E(i.desc)}<br><small>${i.t>0?'Receita':'Despesa'}, ${E(i.cat)}${i.f?' · '+E(i.f):''}${i.pc?' · parcela '+E(i.pc):''}${i.c?' · compra em '+br(E(i.c)):''}${i.p?' · provisão':''}</small></td><td class="in">${i.t>0?R(i.v):''}</td><td class="out">${i.t<0?R(i.v):''}</td>${saldo===null?'':`<td class="${saldo<0?'out':'pos'}"><b>${R(saldo)}</b></td>`}<td>${/^https:\/\//i.test(i.link||'')?`<a href="${E(i.link)}" target="_blank" rel="noopener" style="color:var(--ac)">🔗 Documento</a> `:''}${i.arq?`<button class="s" data-a="ver" data-g="${i.g}" data-n="${i.n}">📎 Abrir</button>${i.comp?` <button class="s" data-a="ver" data-k="comp" data-g="${i.g}" data-n="${i.n}">🧾 Comprovante</button>`:''}`:i.comp?`<button class="s" data-a="ver" data-k="comp" data-g="${i.g}" data-n="${i.n}">🧾 Comprovante</button>`:`<button class="s" data-a="ed" data-g="${i.g}" data-n="${i.n}">Anexar</button>`}</td><td>${i.p&&i.d<hoje?'<span class="atraso">⚠︎ Atrasado</span> ':''}${i.p?`<button class="s" data-a="ok" data-g="${i.g}" data-n="${i.n}">${i.t>0?'A receber':'A pagar'}</button> `:`<b class="pos">✔ ${i.t>0?'Recebido':'Pago'}</b> ${i.comp?'':`<button class="s" data-a="ok" data-g="${i.g}" data-n="${i.n}">+ Comprovante</button> `}`}<button class="s" data-a="ed" data-g="${i.g}" data-n="${i.n}">Editar</button> <button class="s" data-a="del" data-g="${i.g}" data-n="${i.n}">Excluir</button></td></tr>`;
 const tab=(h,c)=>`<div class="w"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${c}</table></div>`;
 
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
@@ -100,10 +103,17 @@ function escolha(m,id,rot,v){
 const apagaArq=a=>{if(a&&!demo&&raiz)deleteDoc(doc(db,'usuarios',raiz,'anexos',a.id)).catch(()=>{})};
 let urlArq='';
 const FORMAS=['Dinheiro','Pix','Transferência','Boleto','Cartão de débito','Cartão de crédito'],CC='Cartão de crédito';
+const filtro={t:'Todos',Dia:hoje,'Mês':hoje.slice(0,7),Ano:hoje.slice(0,4)};
+const resumoLista=x=>`<section class="g">${kpi('Entradas',x.e,'in')}${kpi('Saídas',x.s,'out')}${kpi('Entradas − saídas',x.e-x.s,x.e<x.s?'out':'pos')}</section>`;
+function painel(mostrar){
+ const t=filtro.t,l=todos().filter(x=>t=='Todos'||x.d.startsWith(filtro[t]));
+ const caixa=`<section><h2>Filtro de lançamentos</h2><div class="g"><div style="grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap">${['Dia','Mês','Ano','Todos'].map(k=>`<button data-a="filtro" data-g="${k}" class="${mostrar&&k==t?'p':''}">${k}</button>`).join('')}</div>${!mostrar||t=='Todos'?'':escolha(t,'ft','Escolha o '+t.toLowerCase(),filtro[t])}</div></section>`;
+ return !mostrar?caixa:caixa+resumoLista(soma(l))+`<section><h2>${l.length} lançamento(s)</h2>${l.length?tab(['Data','Descrição','Entrada','Saída','Anexo','Ações'],l.map(x=>linha(x,null)).join('')):'<p class="m">Nenhum lançamento neste filtro.</p>'}</section>`;
+}
 const telas={
 'Lançar'(){
  const i=edit?docs[edit.g].itens[edit.n]:{t:1,d:hoje,desc:'',cat:'',v:0,p:false};
- const rec=todos();
+ 
  return `<section><h2>${edit?'Editar lançamento':'Novo lançamento'}</h2><div class="g">
  ${sel('Operação','t',[[1,'Entrada (receita)'],[-1,'Saída (despesa)']],i.t)}
  ${campo('Descrição','desc','text',i.desc)}
@@ -122,8 +132,10 @@ const telas={
  <button class="p" data-a="salvar">${edit?'Salvar alteração':'Lançar'}</button>${edit?'<button data-a="cancela">Cancelar</button>':''}
  </div></section>
  <section><h2>Saldo inicial do caixa</h2><div class="g">${campo('Valor antes do primeiro lançamento (R$)','ini','text',(ini/100).toFixed(2).replace('.',','))}<button data-a="ini">Salvar saldo inicial</button></div></section>
- <section><h2>Todos os lançamentos (clique em Editar para alterar)</h2>${rec.length?tab(['Data','Descrição','Entrada','Saída','Anexo','Ações'],rec.map(x=>linha(x,null)).join('')):'<p class="m">Nenhum lançamento ainda. Use o formulário acima.</p>'}</section>`;
+ ${painel(filtro.ver)}
+ `;
 },
+'Todos os lançamentos'(){return painel(true)},
 'Fluxo de caixa'(){
  const todoMes=modo=='Dia'&&varios==2,l=lista(),[de,ate]=todoMes?[mesDia+'-01',mesDia+'-'+new Date(Date.UTC(+mesDia.slice(0,4),+mesDia.slice(5),0)).getUTCDate()]:per[modo],tipo={Dia:'date','Mês':'month',Ano:'number'}[modo],nome={Dia:'dia','Mês':'mês',Ano:'ano'}[modo];
  const m=l.filter(i=>{const k=i.d.slice(0,de.length);return k>=de&&k<=ate});
@@ -139,12 +151,18 @@ const telas={
   else if(modo=='Mês')for(let k=0,x=de;x<=ate&&k<240;x=addM(de+'-01',++k).slice(0,7))ps.push(x);
   else for(let y=+de;y<=+ate&&ps.length<50;y++)ps.push(String(y));
   let sd=ini0;
-  const h=ps.map(x=>{const t=soma(m.filter(i=>i.d.startsWith(x))),a=sd;sd+=t.e-t.s;return `<tr><td>${br(x)}</td><td>${R(a)}</td><td class="in">${R(t.e)}</td><td class="out">${R(t.s)}</td><td class="${t.e<t.s?'out':'pos'}">${R(t.e-t.s)}</td><td class="${sd<0?'out':'pos'}"><b>${R(sd)}</b></td></tr>`}).join('');
-  resumoPer=`<section><h2>Resumo por ${nome}</h2>${tab(['Período','Saldo inicial','Entradas','Saídas','Resultado','Saldo final'],h)}</section>`;
+  const h=ps.map(x=>{const t=soma(m.filter(i=>i.d.startsWith(x))),a=sd;sd+=t.e-t.s;return `<tr><td>${br(x)}</td><td>${R(a)}</td><td class="in">${R(t.e)}</td><td class="out">${R(t.s)}</td><td class="${sd<0?'out':'pos'}"><b>${R(sd)}</b></td></tr>`}).join('');
+  resumoPer=`<section><h2>Resumo por ${nome}</h2>${tab(['Período','Saldo inicial','Entradas','Saídas','Saldo final'],h)}</section>`;
  }
- let saldo=ini0,h='';
- m.forEach((i,k)=>{saldo+=i.t*i.v;h+=linha(i,saldo);if(m[k+1]?.d!==i.d){const x=soma(m.filter(y=>y.d===i.d));h+=`<tr class="dia"><td>${br(i.d)}</td><td class="l">Total do dia</td><td class="in">${R(x.e)}</td><td class="out">${R(x.s)}</td><td class="${saldo<0?'out':'pos'}">${R(saldo)}</td><td></td><td></td></tr>`}});
- const lanc=modo=='Dia'||det?`<section><h2>Lançamentos do período</h2>${m.length?tab(['Data','Descrição','Entrada','Saída','Saldo','Anexo','Ações'],h):'<p class="m">Sem movimentação neste período.</p>'}</section>`:'';
+ let saldo=ini0,h='',diaIni=ini0;
+ const cel=v=>`<td class="${v<0?'out':'pos'}">${R(v)}</td>`;
+ m.forEach((i,k)=>{
+  const antesDe=saldo;saldo+=i.t*i.v;
+  h+=`<tr class="${i.t>0?'ent':'sai'}${i.p?' prov':''}"><td>${br(i.d)}</td><td class="l">${E(i.desc)}</td>${cel(antesDe)}<td class="in">${i.t>0?R(i.v):''}</td><td class="out">${i.t<0?R(i.v):''}</td>${cel(saldo)}</tr>`;
+  if(m[k+1]?.d!==i.d){const x=soma(m.filter(y=>y.d===i.d));h+=`<tr class="dia"><td>${br(i.d)}</td><td class="l">Total do dia</td>${cel(diaIni)}<td class="in">${R(x.e)}</td><td class="out">${R(x.s)}</td>${cel(saldo)}</tr>`;diaIni=saldo}
+ });
+ if(!m.length)h=`<tr><td>${br(de)}</td><td class="l">Sem movimentação</td>${cel(ini0)}<td></td><td></td>${cel(ini0)}</tr>`;
+ const lanc=modo=='Dia'||det?`<section><h2>Fluxo de caixa</h2>${tab(['Data','Descrição','Saldo inicial','Entradas','Saídas','Saldo final'],h)}</section>`:'';
  return filtro+resumo(ini0,soma(m))+resumoPer+lanc;
 },
 'Empréstimos'(){
@@ -250,7 +268,7 @@ document.addEventListener('click',async ev=>{
  const{a,g,n}=b.dataset;
  if(a=='fechar')return $('dlg').close();
  if(a=='ver'){
-  const x=docs[g].itens[n].arq;
+  const x=docs[g].itens[n][b.dataset.k||'arq'];
   try{
    const d=(await getDoc(doc(db,'usuarios',raiz,'anexos',x.id))).data();
    const bytes=Uint8Array.from(atob(d.dados.split(',')[1]),c=>c.charCodeAt(0));
@@ -261,6 +279,7 @@ document.addEventListener('click',async ev=>{
   }catch(e){alerta('Não foi possível abrir o anexo.')}
   return;
  }
+ if(a=='filtro'){filtro.t=g;filtro.ver=true;return render()}
  if(a=='demo')return alternaDemo();
  if(a=='passo'){
   if(modo=='Dia'&&varios==2){mesDia=+g?addM(mesDia+'-01',+g).slice(0,7):hoje.slice(0,7);return render()}
@@ -285,17 +304,14 @@ document.addEventListener('click',async ev=>{
   if(antigo&&!tirar)i.arq=antigo;
   if(file){
    if(demo||!raiz)return alerta('Na demonstração não é possível anexar arquivos.');
-   if(file.size>700000)return alerta('O arquivo precisa ter no máximo 700 KB. Para arquivos maiores, use o campo de link.');
    b.disabled=true;b.textContent='Enviando arquivo…';
-   try{
-    const dados=await new Promise((ok,erro)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=erro;f.readAsDataURL(file)});
-    const id=uid();await setDoc(doc(db,'usuarios',raiz,'anexos',id),{nome:file.name,tipo:file.type,dados});
-    i.arq={id,nome:file.name,tipo:file.type};
-   }catch(e){b.disabled=false;b.textContent='Tentar novamente';return alerta('O arquivo não foi enviado.')}
+   try{i.arq=await enviar(file)}
+   catch(e){b.disabled=false;b.textContent='Tentar novamente';return alerta('O arquivo não foi enviado. O limite é 700 KB.')}
   }
+  const comp=alvo?docs[alvo.g].itens[alvo.n].comp:null;if(comp)i.comp=comp;
   if(antigo&&antigo.id!==i.arq?.id)apagaArq(antigo);
   if(!categorias().includes(cat))gravar('config',{ini,cats:[...cats,cat]});
-  const serie=()=>Array.from({length:q},(_,k)=>({...i,d:addM(i.d,k),p:k?true:i.p,arq:k?null:i.arq||null,link:k?'':i.link||''}));
+  const serie=()=>Array.from({length:q},(_,k)=>({...i,d:addM(i.d,k),p:k?true:i.p,arq:k?null:i.arq||null,comp:k?null:i.comp||null,link:k?'':i.link||''}));
   if(!alvo){
    const b0=Math.floor(i.v/np),itens=np>1?Array.from({length:np},(_,k)=>({...i,v:k==np-1?i.v-b0*(np-1):b0,pc:`${k+1}/${np}`,d:addM(i.d,k),p:k?true:i.p,arq:k?null:i.arq||null,link:k?'':i.link||''})):serie();
    gravar(uid(),{itens});
@@ -312,8 +328,25 @@ document.addEventListener('click',async ev=>{
  }else if(a=='cancela')edit=null;
  else if(a=='ini'){const v=Math.round(num($('ini').value)*100);if(!Number.isFinite(v))return alerta('Saldo inválido.');gravar('config',{ini:v,cats});msg='Saldo inicial salvo.'}
  else if(a=='ed'){edit={g,n:+n};aba='Lançar';scrollTo(0,0)}
- else if(a=='ok')mudaItem(g,+n,{...docs[g].itens[n],p:false});
- else if(a=='del'){if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmar exclusão';return}apagaArq(docs[g].itens[n].arq);mudaItem(g,+n);edit=null}
+ else if(a=='ok'){
+  const x=docs[g].itens[n],rec=x.t>0;
+  $('dlg').innerHTML=`<h2>${!x.p?'Anexar comprovante':rec?'Registrar recebimento':'Registrar pagamento'}</h2><p>${E(x.desc)}: <b>${R(x.v)}</b></p><div style="display:grid;gap:10px">${campo(rec?'Data do recebimento':'Data do pagamento','pgdata','date',x.p?hoje:x.d)}<label>Comprovante (foto ou PDF)<input id="pgarq" type="file" accept="image/*,.pdf"></label><p id="pgerro" class="out"></p><button class="p" data-a="pagar" data-g="${g}" data-n="${n}">${!x.p?'Salvar comprovante':rec?'Confirmar recebimento':'Confirmar pagamento'}</button><button data-a="fechar">Cancelar</button></div>`;
+  return $('dlg').showModal();
+ }
+ else if(a=='pagar'){
+  const antes_=JSON.stringify(docs[g]?.itens[n]),d=$('pgdata').value,file=$('pgarq').files[0],dono=raiz;
+  if(!d)return $('pgerro').textContent='Informe a data.';
+  if(!file&&!docs[g]?.itens[n]?.p)return $('pgerro').textContent='Escolha o arquivo do comprovante.';
+  if(file&&demo)return $('pgerro').textContent='Na demonstração não é possível anexar arquivos.';
+  let comp=null;
+  if(file){b.disabled=true;b.textContent='Enviando comprovante…';
+   try{comp=await enviar(file)}catch(e){b.disabled=false;b.textContent='Tentar novamente';return $('pgerro').textContent='O comprovante não foi enviado. Use uma foto ou um PDF de até 700 KB.'}}
+  if(raiz!==dono||JSON.stringify(docs[g]?.itens[n])!==antes_){$('dlg').close();alerta('O lançamento mudou enquanto você confirmava. Tente novamente.');return render()}
+  const x=docs[g].itens[n];if(comp)apagaArq(x.comp);
+  mudaItem(g,+n,{...x,d,p:false,...(comp?{comp}:{})});$('dlg').close();
+  msg=!x.p?'Comprovante anexado.':x.t>0?'Recebimento registrado.':'Pagamento registrado.';
+ }
+ else if(a=='del'){if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmar exclusão';return}apagaArq(docs[g].itens[n].arq);apagaArq(docs[g].itens[n].comp);mudaItem(g,+n);edit=null}
  else if(a=='sim')return simular();
  else if(a=='lancar'){
   const itens=itensEmp(sim);
@@ -323,6 +356,7 @@ document.addEventListener('click',async ev=>{
 });
 document.addEventListener('change',e=>{
  const{id,value}=e.target;
+ if(/^ft(_[my])?$/.test(id)){const t=filtro.t,v=filtro[t],p=id.slice(3),n=p=='m'?v.slice(0,4)+'-'+value:p=='y'?value+v.slice(4):value;if(n>='1900')filtro[t]=n;return render()}
  if(id=='forma'){document.querySelectorAll('.cc').forEach(x=>x.hidden=value!=CC);return}
  if(id=='cat'){$('boxnova').hidden=value!='__nova';if(value=='__nova')$('nova').focus();return}
  if(aba!='Fluxo de caixa'&&aba!='DRE e Balanço')return;
@@ -342,6 +376,17 @@ render();
 const texto=x=>typeof x=='string'?x:'';
 const limpa=l=>(Array.isArray(l)?l:[]).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.d)&&Number.isFinite(x.v)&&(x.t===1||x.t===-1)).map(x=>({...x,desc:texto(x.desc),cat:texto(x.cat),c:/^\d{4}-\d\d-\d\d$/.test(x.c)?x.c:''}));
 const login=()=>{let u=$('email').value.trim().toLowerCase();if(u=='ross')u='ross.consultoriafinanceira';return u&&!u.includes('@')?u+'@gmail.com':u};
+async function enviar(file){
+ let nome=file.name,tipo=file.type,dados;
+ if(file.size>700000&&/^image\/(jpeg|png|webp)$/.test(tipo)){
+  const img=await createImageBitmap(file),f=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=img.width*f;c.height=img.height*f;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  dados=c.toDataURL('image/jpeg',.75);tipo='image/jpeg';nome=nome.replace(/\.\w+$/,'')+'.jpg';
+ }else dados=await new Promise((ok,erro)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=erro;f.readAsDataURL(file)});
+ if(dados.length>950000)throw new Error('grande');
+ const id=uid();await setDoc(doc(db,'usuarios',raiz,'anexos',id),{nome,tipo,dados});
+ return{id,nome,tipo};
+}
 const DONA='QEbHpMckvFVKPZwiBnXdlNNTFiw2';
 function escolherCaixa(c){
  document.querySelector('h1').textContent=c=='vania'?'Caixa da Vânia':'Meu Caixa';
